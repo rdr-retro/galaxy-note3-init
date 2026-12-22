@@ -1,6 +1,6 @@
 [package]
 name = "galaxy-note3-init"
-version = "0.4.0"
+version = "0.5.0"
 edition = "2021"
 description = "Asteroid-Rust como PID 1 en Galaxy Note 3 (SM-N9005): fbdev + evdev sobre kernel stock"
 license = "Apache-2.0"
