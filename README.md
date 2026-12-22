@@ -49,3 +49,8 @@ TWRP flasheable `asteroid-note3-twrp-v0.2.zip` con instalador que sustituye solo
 /init en el ramdisk, backup del boot en SD y verificación.
 Simulado entero con boot.img falso; hardware real sin probar.
 Pasos en `docs/`.
+
+v0.4: arreglo "ramdisk no es gzip ()" — el formato del ramdisk lo
+detecta `bootpatch` por magic (gzip/xz/lzma/bzip2/lz4/cpio), sin
+depender de `od`, que en TWRP 2.8.7.0 devuelve vacío. Zip
+`asteroid-note3-twrp-v0.4.zip`, simulado con `od` roto y 5 formatos.
