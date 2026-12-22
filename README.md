@@ -1,0 +1,48 @@
+# galaxy-note3-init — Asteroid-Rust en el Galaxy Note 3 (SM-N9005)
+
+Init en Rust (PID 1) para arrancar Asteroid-Rust sobre el kernel
+stock de Samsung, sin Android debajo. Mismo patrón que
+`galaxy-m11-init`, adaptado a este modelo. **Sin probar en
+hardware todavía.**
+
+## Dispositivo
+
+| | |
+|---|---|
+| Modelo | SM-N9005 (hlte) |
+| SoC | Qualcomm Snapdragon 800 MSM8974, Krait 400 quad 2.3 GHz, Adreno 330 |
+| RAM / almacenamiento | 3 GB / 32 GB |
+| Pantalla | 1080×1920, densidad 3.0 (xxhdpi, 386 ppi) |
+| Android / kernel stock | 4.3 de fábrica, hasta 5.0 / 3.4 (stock Samsung) |
+| Arquitectura | armv7 (32 bits) → Rust `armv7-unknown-linux-musleabihf` |
+| Recovery | TWRP 2.8.7.0 |
+
+Sin vbmeta ni super: boot clásico v0 con ramdisk. Particiones por nombre en /dev/block/platform/msm_sdcc.1/by-name/. S Pen = segundo dispositivo evdev (Wacom), a inventariar. Botones físicos: Home, Menú, Atrás capacitivos.
+
+## Diferencias con el M11
+
+- Nada de vbmeta/AVB ni partición `super`: boot clásico.
+- 32 bits: el binario es armv7 musl, no aarch64. Las apps con
+  código nativo arm64 (p. ej. WhatsApp moderno) no correrán.
+- Framebuffer clásico `/dev/graphics/fb0` y táctil evdev, a
+  inventariar en el primer arranque (log en SD).
+
+## Compilar
+
+```bash
+rustup target add armv7-unknown-linux-musleabihf
+RUSTFLAGS="-C linker=rust-lld" cargo build --release --target armv7-unknown-linux-musleabihf
+```
+
+## Instalar (cuando haya zip)
+
+1. Backup completo en TWRP 2.8.7.0 y copia del boot original en SD.
+2. TWRP → Install → zip Asteroid de este modelo. Sin wipe cache:
+   el sistema vive en `/cache/asteroid`.
+3. Reiniciar. Volver: restaurar boot desde TWRP u Odin con ROM oficial.
+
+## Estado
+
+v0.1 esqueleto: specs, constantes y estructura. Siguiente hito:
+inventario en hardware (particiones, fb0, evdev, batería) y
+primer frame. No flashear nada aún: no hay zip de instalación.

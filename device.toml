@@ -1,0 +1,18 @@
+# Asteroid-Rust init — Galaxy Note 3 (SM-N9005)
+name = "Galaxy Note 3"
+model = "SM-N9005"
+codename = "hlte"
+twrp = "2.8.7.0"
+soc = "Qualcomm Snapdragon 800 MSM8974, Krait 400 quad 2.3 GHz, Adreno 330"
+ram = "3 GB"
+storage = "32 GB"
+screen_width = 1080
+screen_height = 1920
+density = "3.0 (xxhdpi, 386 ppi)"
+stock_android = "4.3 de fábrica, hasta 5.0"
+stock_kernel = "3.4 (stock Samsung)"
+arch = "armv7 (32 bits)"
+rust_target = "armv7-unknown-linux-musleabihf"
+system_dir = "/cache/asteroid"
+# Sin vbmeta, sin super, sin A/B: boot clásico, ramdisk stock
+# sustituyendo solo /init, como en el M11 pero sin AVB.
